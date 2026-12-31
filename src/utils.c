@@ -8,8 +8,8 @@
 #endif
 
 #ifdef __HAIKU__
-#include <OS.h>
 #include <FindDirectory.h>
+#include <OS.h>
 #endif
 
 #ifdef __FreeBSD__
@@ -17,23 +17,23 @@
 #endif
 
 #if defined(__GNU__) && !defined(__linux__) && !defined(__HAIKU__)
-# define GNU_HURD
+#define GNU_HURD
 #endif
-#if defined(__linux__) || defined(__CYGWIN__) || \
-    defined(__serenity__) || defined(GNU_HURD) || defined(__EMSCRIPTEN__)
-# define PROC_SELF "/proc/self/exe"
+#if defined(__linux__) || defined(__CYGWIN__) || defined(__serenity__) ||                \
+    defined(GNU_HURD) || defined(__EMSCRIPTEN__)
+#define PROC_SELF "/proc/self/exe"
 #elif defined(__NetBSD__)
-# define PROC_SELF "/proc/curproc/exe"
+#define PROC_SELF "/proc/curproc/exe"
 #elif defined(__DragonFly__)
-# define PROC_SELF "/proc/curproc/file"
+#define PROC_SELF "/proc/curproc/file"
 #elif defined(__illumos__) || defined(__sun)
-# define PROC_SELF "/proc/self/path/a.out"
+#define PROC_SELF "/proc/self/path/a.out"
 #endif
 
 const char *get_program_exe_path(void)
 {
-#if defined(__linux__) || defined(__NetBSD__) || defined(__illumos__) || \
-    defined(__sun) || defined(__DragonFly__) || defined(__CYGWIN__) || \
+#if defined(__linux__) || defined(__NetBSD__) || defined(__illumos__) ||                 \
+    defined(__sun) || defined(__DragonFly__) || defined(__CYGWIN__) ||                   \
     defined(__serenity__) || defined(GNU_HURD) || defined(__EMSCRIPTEN__)
 
     static char exe_path[4096] = {
@@ -60,9 +60,8 @@ const char *get_program_exe_path(void)
     static char exe_path[4096] = {
         0,
     };
-    status_t ret = find_path(B_APP_IMAGE_SYMBOL,
-                             B_FIND_PATH_IMAGE_PATH,
-                             NULL, exe_path, 4095);
+    status_t ret =
+        find_path(B_APP_IMAGE_SYMBOL, B_FIND_PATH_IMAGE_PATH, NULL, exe_path, 4095);
     if(ret == B_OK)
         return exe_path;
     else
@@ -74,7 +73,7 @@ const char *get_program_exe_path(void)
         0,
     };
     size_t size = 4095;
-    int mib[4] = { CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1 };
+    int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
     int ret = sysctl(mib, 4, exe_path, &size, NULL, 0);
     if(ret == 0)
         return exe_path;
@@ -90,15 +89,15 @@ const char *get_program_exe_path(void)
 }
 
 #if defined(CLOCK_MONOTONIC)
-# define CLK_MULT   1000
-# define CLK_SEC    1000000000
-# define CLK_MIN    tv_nsec
-# define CLK_GET(a) clock_gettime(CLOCK_MONOTONIC, a)
+#define CLK_MULT   1000
+#define CLK_SEC    1000000000
+#define CLK_MIN    tv_nsec
+#define CLK_GET(a) clock_gettime(CLOCK_MONOTONIC, a)
 #else
-# define CLK_MULT   1
-# define CLK_SEC    1000000
-# define CLK_MIN    tv_usec
-# define CLK_GET(a) gettimeofday(a, 0)
+#define CLK_MULT   1
+#define CLK_SEC    1000000
+#define CLK_MIN    tv_usec
+#define CLK_GET(a) gettimeofday(a, 0)
 #endif
 
 void emu_get_time(EMU_CLOCK_TYPE *ret)

@@ -23,9 +23,9 @@ static const char *table_ff[] = {"INC", "DEC", "CALL", "CALL",
                                  "JMP", "JMP", "PUSH", "ILL"};
 static const char *table_8x[] = {"ADD", "OR", "ADC", "SBB", "AND", "SUB", "XOR", "CMP"};
 
-#define BREG byte_reg[(ModRM & 0x38) >> 3]
-#define WREG word_reg[(ModRM & 0x38) >> 3]
-#define SREG seg_reg[(ModRM & 0x18) >> 3]
+#define BREG  byte_reg[(ModRM & 0x38) >> 3]
+#define WREG  word_reg[(ModRM & 0x38) >> 3]
+#define SREG  seg_reg[(ModRM & 0x18) >> 3]
 #define IXREG index_reg[ModRM & 0x07]
 
 static void fillbytes(const uint8_t *ip, int num)
@@ -72,9 +72,7 @@ static char *get_mem(unsigned ModRM, const uint8_t *ip, const char *rg[],
             ch = '+';
         sprintf(buffer, "%s%s[%s%c%04X]", cast, seg_names[seg_over], IXREG, ch, num);
         break;
-    case 0xc0:
-        strcpy(buffer, rg[ModRM & 7]);
-        break;
+    case 0xc0: strcpy(buffer, rg[ModRM & 7]); break;
     }
     return buffer;
 }
@@ -83,14 +81,10 @@ static int get_mem_len(unsigned ModRM)
 {
     switch(ModRM & 0xc0)
     {
-    case 0x00:
-        return ((ModRM & 0x07) == 6) ? 2 : 0;
-    case 0x40:
-        return 1;
-    case 0x80:
-        return 2;
-    default:
-        return 0;
+    case 0x00: return ((ModRM & 0x07) == 6) ? 2 : 0;
+    case 0x40: return 1;
+    case 0x80: return 2;
+    default: return 0;
     }
 }
 

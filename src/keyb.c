@@ -79,7 +79,7 @@ enum special_keys
     KEY_KP5 = 22
 };
 
-#define KEY_FN(a) (KEY_FN1 + (a)-1)
+#define KEY_FN(a) (KEY_FN1 + (a) - 1)
 
 enum mod_keys
 {
@@ -91,10 +91,14 @@ enum mod_keys
 
 static int get_special_code(int key)
 {
-    if(mod_state & MOD_ALT)        return special_codes[key][3] << 8;
-    else if(mod_state & MOD_CTRL)  return special_codes[key][2] << 8;
-    else if(mod_state & MOD_SHIFT) return special_codes[key][1] << 8;
-    else                           return special_codes[key][0] << 8;
+    if(mod_state & MOD_ALT)
+        return special_codes[key][3] << 8;
+    else if(mod_state & MOD_CTRL)
+        return special_codes[key][2] << 8;
+    else if(mod_state & MOD_SHIFT)
+        return special_codes[key][1] << 8;
+    else
+        return special_codes[key][0] << 8;
 }
 
 // Convert ASCII key to a scan-code + key
@@ -106,84 +110,87 @@ static int get_scancode(int i)
     {
     case 0x1b: return 0x0100;
     case '!':
-    case '1':  return 0x0200;
+    case '1': return 0x0200;
     case '@':
-    case '2':  return 0x0300;
+    case '2': return 0x0300;
     case '#':
-    case '3':  return 0x0400;
+    case '3': return 0x0400;
     case '$':
-    case '4':  return 0x0500;
+    case '4': return 0x0500;
     case '%':
-    case '5':  return 0x0600;
+    case '5': return 0x0600;
     case '^':
-    case '6':  return 0x0700;
+    case '6': return 0x0700;
     case '&':
-    case '7':  return 0x0800;
+    case '7': return 0x0800;
     case '*':
-    case '8':  return 0x0900;
+    case '8': return 0x0900;
     case '(':
-    case '9':  return 0x0A00;
+    case '9': return 0x0A00;
     case ')':
-    case '0':  return 0x0B00;
+    case '0': return 0x0B00;
     case '_':
-    case '-':  return 0x0C00;
+    case '-': return 0x0C00;
     case '+':
-    case '=':  return 0x0D00;
+    case '=': return 0x0D00;
     case 0x7F:
     case 0x08: return 0x0E00;
     case 0x09: return 0x0F00;
-    case 'Q':  return 0x1000;
-    case 'W':  return 0x1100;
-    case 'E':  return 0x1200;
-    case 'R':  return 0x1300;
-    case 'T':  return 0x1400;
-    case 'Y':  return 0x1500;
-    case 'U':  return 0x1600;
-    case 'I':  return 0x1700;
-    case 'O':  return 0x1800;
-    case 'P':  return 0x1900;
+    case 'Q': return 0x1000;
+    case 'W': return 0x1100;
+    case 'E': return 0x1200;
+    case 'R': return 0x1300;
+    case 'T': return 0x1400;
+    case 'Y': return 0x1500;
+    case 'U': return 0x1600;
+    case 'I': return 0x1700;
+    case 'O': return 0x1800;
+    case 'P': return 0x1900;
     case '{':
-    case '[':  return 0x1A00;
+    case '[': return 0x1A00;
     case '}':
-    case ']':  return 0x1B00;
-    case 0x0D: return 0x1C00;
- // case 0x00: return 0x1D00; // CTRL
-    case 'A':  return 0x1E00;
-    case 'S':  return 0x1F00;
-    case 'D':  return 0x2000;
-    case 'F':  return 0x2100;
-    case 'G':  return 0x2200;
-    case 'H':  return 0x2300;
-    case 'J':  return 0x2400;
-    case 'K':  return 0x2500;
-    case 'L':  return 0x2600;
+    case ']': return 0x1B00;
+    case 0x0D:
+        return 0x1C00;
+        // case 0x00: return 0x1D00; // CTRL
+    case 'A': return 0x1E00;
+    case 'S': return 0x1F00;
+    case 'D': return 0x2000;
+    case 'F': return 0x2100;
+    case 'G': return 0x2200;
+    case 'H': return 0x2300;
+    case 'J': return 0x2400;
+    case 'K': return 0x2500;
+    case 'L': return 0x2600;
     case ':':
-    case ';':  return 0x2700;
+    case ';': return 0x2700;
     case '\'':
-    case '"':  return 0x2800;
+    case '"': return 0x2800;
     case '`':
-    case '~':  return 0x2900;
- // case 0x00: return 0x2A00; // LSHIFT
+    case '~':
+        return 0x2900;
+        // case 0x00: return 0x2A00; // LSHIFT
     case '\\':
-    case '|':  return 0x2B00;
-    case 'Z':  return 0x2C00;
-    case 'X':  return 0x2D00;
-    case 'C':  return 0x2E00;
-    case 'V':  return 0x2F00;
-    case 'B':  return 0x3000;
-    case 'N':  return 0x3100;
-    case 'M':  return 0x3200;
+    case '|': return 0x2B00;
+    case 'Z': return 0x2C00;
+    case 'X': return 0x2D00;
+    case 'C': return 0x2E00;
+    case 'V': return 0x2F00;
+    case 'B': return 0x3000;
+    case 'N': return 0x3100;
+    case 'M': return 0x3200;
     case ',':
-    case '<':  return 0x3300;
+    case '<': return 0x3300;
     case '.':
-    case '>':  return 0x3400;
+    case '>': return 0x3400;
     case '/':
-    case '?':  return 0x3500;
- // case 0x00: return 0x3600; // RSHIFT
- // case 0x00: return 0x3700; // ???
- // case 0x00: return 0x3800; // ALT
-    case ' ':  return 0x3900;
-    default:   return i & 0xFF00;
+    case '?':
+        return 0x3500;
+        // case 0x00: return 0x3600; // RSHIFT
+        // case 0x00: return 0x3700; // ???
+        // case 0x00: return 0x3800; // ALT
+    case ' ': return 0x3900;
+    default: return i & 0xFF00;
     }
 }
 
@@ -196,12 +203,18 @@ static int add_scancode(int i)
         // CTRL+KEY
         mod_state |= MOD_CTRL;
         int orig = i;
-        if(i == 0x1C)      i = '\\';
-        else if(i == 0x1D) i = ']';
-        else if(i == 0x1E) i = '6';
-        else if(i == 0x1F) i = '-';
-        else if(i == 0x08) orig = 0x7F;
-        else               i = i + 0x20;
+        if(i == 0x1C)
+            i = '\\';
+        else if(i == 0x1D)
+            i = ']';
+        else if(i == 0x1E)
+            i = '6';
+        else if(i == 0x1F)
+            i = '-';
+        else if(i == 0x08)
+            orig = 0x7F;
+        else
+            i = i + 0x20;
 
         return orig | get_scancode(i);
     }
@@ -266,17 +279,20 @@ static int get_esc_sequence(void)
                 n2 = 1;
             }
             n2--;
-            if(n2 & 1) mod_state |= MOD_SHIFT;
-            if(n2 & 2) mod_state |= MOD_ALT;
-            if(n2 & 4) mod_state |= MOD_CTRL;
+            if(n2 & 1)
+                mod_state |= MOD_SHIFT;
+            if(n2 & 2)
+                mod_state |= MOD_ALT;
+            if(n2 & 4)
+                mod_state |= MOD_CTRL;
             switch(n1)
             {
-            case 1:  return get_special_code(KEY_HOME); // old xterm
-            case 2:  return get_special_code(KEY_INS);
-            case 3:  return get_special_code(KEY_DEL);
-            case 4:  return get_special_code(KEY_END); // old xterm
-            case 5:  return get_special_code(KEY_PGUP);
-            case 6:  return get_special_code(KEY_PGDN);
+            case 1: return get_special_code(KEY_HOME); // old xterm
+            case 2: return get_special_code(KEY_INS);
+            case 3: return get_special_code(KEY_DEL);
+            case 4: return get_special_code(KEY_END); // old xterm
+            case 5: return get_special_code(KEY_PGUP);
+            case 6: return get_special_code(KEY_PGDN);
             case 11: return get_special_code(KEY_FN(1)); // F1 (old)
             case 12: return get_special_code(KEY_FN(2)); // F2 (old)
             case 13: return get_special_code(KEY_FN(3)); // F3 (old)
@@ -296,9 +312,12 @@ static int get_esc_sequence(void)
         {
             if(n2)
                 n2--;
-            if(n2 & 1) mod_state |= MOD_SHIFT;
-            if(n2 & 2) mod_state |= MOD_ALT;
-            if(n2 & 4) mod_state |= MOD_CTRL;
+            if(n2 & 1)
+                mod_state |= MOD_SHIFT;
+            if(n2 & 2)
+                mod_state |= MOD_ALT;
+            if(n2 & 4)
+                mod_state |= MOD_CTRL;
             switch(cn)
             {
             case 'A': return get_special_code(KEY_UP);
@@ -308,13 +327,13 @@ static int get_esc_sequence(void)
             case 'E': return get_special_code(KEY_KP5);
             case 'F': return get_special_code(KEY_END);
             case 'H': return get_special_code(KEY_HOME);
-            case 'I': return 0x0F09; // TAB
-            case 'P': return get_special_code(KEY_FN(1)); // F1
-            case 'Q': return get_special_code(KEY_FN(2)); // F2
-            case 'R': return get_special_code(KEY_FN(3)); // F3
-            case 'S': return get_special_code(KEY_FN(4)); // F4
+            case 'I': return 0x0F09;                         // TAB
+            case 'P': return get_special_code(KEY_FN(1));    // F1
+            case 'Q': return get_special_code(KEY_FN(2));    // F2
+            case 'R': return get_special_code(KEY_FN(3));    // F3
+            case 'S': return get_special_code(KEY_FN(4));    // F4
             case 'Z': mod_state |= MOD_SHIFT; return 0x0F00; // shift-TAB
-            default:  return 0; // ERROR!
+            default: return 0;                               // ERROR!
             }
         }
     }
@@ -379,10 +398,11 @@ static void set_raw_term(int raw)
         tcgetattr(tty_fd, &oldattr);
         newattr = oldattr;
 #if defined(NO_CFMAKERAW)
-        newattr.c_iflag &= ~(IMAXBEL|IGNBRK|BRKINT|PARMRK|ISTRIP|INLCR|IGNCR|ICRNL|IXON);
+        newattr.c_iflag &=
+            ~(IMAXBEL | IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
         newattr.c_oflag &= ~OPOST;
-        newattr.c_lflag &= ~(ECHO|ECHONL|ICANON|ISIG|IEXTEN);
-        newattr.c_cflag &= ~(CSIZE|PARENB);
+        newattr.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+        newattr.c_cflag &= ~(CSIZE | PARENB);
         newattr.c_cflag |= CS8;
 #else
         cfmakeraw(&newattr);
@@ -599,7 +619,6 @@ void intr16(void)
         kbhit();
         cpuSetAX(mod_state);
         break;
-    default:
-        debug(debug_int, "UNHANDLED INT 16, AX=%04x\n", cpuGetAX());
+    default: debug(debug_int, "UNHANDLED INT 16, AX=%04x\n", cpuGetAX());
     }
 }

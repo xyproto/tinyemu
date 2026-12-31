@@ -1805,8 +1805,8 @@ void intr21(void)
     }
     case 0x41: // UNLINK
     {
-        char *fname = dos_unix_path(cpuGetAddrDS(cpuGetDX()), DOS_PATH_EXIST,
-                                    append_path());
+        char *fname =
+            dos_unix_path(cpuGetAddrDS(cpuGetDX()), DOS_PATH_EXIST, append_path());
         if(!fname)
         {
             debug(debug_dos, "\t(file not found)\n");

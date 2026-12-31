@@ -328,9 +328,7 @@ static void cmdline_to_fcb(const char *cmd_line, uint8_t *fcb1, uint8_t *fcb2)
                 break;
             case '+':
             case ';':
-            case ':':
-                state = FCB_PARSE_EXIT;
-                break;
+            case ':': state = FCB_PARSE_EXIT; break;
             default:
                 if(valid_fcb_sep(c))
                 {
@@ -364,9 +362,7 @@ static void cmdline_to_fcb(const char *cmd_line, uint8_t *fcb1, uint8_t *fcb2)
             case '.':
             case '+':
             case ';':
-            case ':':
-                state = FCB_PARSE_EXIT;
-                break;
+            case ':': state = FCB_PARSE_EXIT; break;
             default:
                 if(valid_fcb_sep(c))
                 {
@@ -386,8 +382,7 @@ static void cmdline_to_fcb(const char *cmd_line, uint8_t *fcb1, uint8_t *fcb2)
                 break;
             }
             break;
-        default:
-            break;
+        default: break;
         }
         if(state == FCB_PARSE_EXIT)
         {

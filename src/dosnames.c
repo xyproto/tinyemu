@@ -189,7 +189,8 @@ static struct dos_file_list *dos_read_dir(const char *path, const char *glob, in
     ret = calloc(n + 2, sizeof(struct dos_file_list));
     if(!ret)
     {
-        for(int i = 0; i < n; free(dir[i]), i++);
+        for(int i = 0; i < n; free(dir[i]), i++)
+            ;
         free(dir);
         return 0;
     }
@@ -379,7 +380,8 @@ static char *dos_unix_name(const char *path, const char *dosN, int flags)
     char *ret = malloc(strlen(bpath) + strlen(dosN) + 2);
     if(!ret)
         return 0;
-    if(-1 == sprintf(ret, "%s/%s", bpath, dosN)) {
+    if(-1 == sprintf(ret, "%s/%s", bpath, dosN))
+    {
         free(ret);
         return 0;
     }
@@ -866,8 +868,8 @@ char *dos_real_path(const char *unix_path)
         if(!sl)
         {
             dos_free_file_list(fl);
-            debug(debug_dos, "dos_real_path: path not found: '%s' in '%s'\n",
-                    path + l, path);
+            debug(debug_dos, "dos_real_path: path not found: '%s' in '%s'\n", path + l,
+                  path);
             free(base);
             free(path);
             free(ret);

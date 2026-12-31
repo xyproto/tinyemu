@@ -74,8 +74,7 @@ static union term_cell get_cell(uint8_t chr, uint8_t color)
 static void term_get_size(void)
 {
     struct winsize ws;
-    if(ioctl(fileno(tty_file), TIOCGWINSZ, &ws) != -1 &&
-       ws.ws_col >= 40 &&
+    if(ioctl(fileno(tty_file), TIOCGWINSZ, &ws) != -1 && ws.ws_col >= 40 &&
        ws.ws_row >= 12)
     {
         // TODO: perhaps restrict to "known" values
@@ -408,7 +407,7 @@ static void debug_screen(void)
     char *buf = malloc(3 * vid_sx + 8);
     if(!buf)
         return;
-//    debug(debug_video, "- screen dump -\n");
+    //    debug(debug_video, "- screen dump -\n");
     for(unsigned y = 0; y < vid_sy; y++)
     {
         for(unsigned x = 0; x < vid_sx; x++)
@@ -915,8 +914,7 @@ void intr10(void)
     case 0xEF: // TEST MSHERC.COM DISPLAY TYPE
         // Ignored
         break;
-    default:
-        debug(debug_video, "UNHANDLED INT 10, AX=%04x\n", ax);
+    default: debug(debug_video, "UNHANDLED INT 10, AX=%04x\n", ax);
     }
 }
 

@@ -131,12 +131,12 @@ static void PushWord(uint16_t w)
 }
 
 #ifdef CPU_PUSH_80286
-#define PUSH_SP()                                                              \
-    PushWord(wregs[SP]);                                                       \
+#define PUSH_SP()                                                                        \
+    PushWord(wregs[SP]);                                                                 \
     break;
 #else
-#define PUSH_SP()                                                              \
-    PushWord(wregs[SP] - 2);                                                   \
+#define PUSH_SP()                                                                        \
+    PushWord(wregs[SP] - 2);                                                             \
     break;
 #endif
 
@@ -147,43 +147,43 @@ static uint16_t PopWord(void)
     return tmp;
 }
 
-#define PUSH_WR(reg)                                                           \
-    PushWord(wregs[reg]);                                                      \
+#define PUSH_WR(reg)                                                                     \
+    PushWord(wregs[reg]);                                                                \
     break;
-#define POP_WR(reg)                                                            \
-    wregs[reg] = PopWord();                                                    \
+#define POP_WR(reg)                                                                      \
+    wregs[reg] = PopWord();                                                              \
     break;
 
-#define XCHG_AX_WR(reg)                                                        \
-    {                                                                          \
-        uint16_t tmp = wregs[reg];                                             \
-        wregs[reg] = wregs[AX];                                                \
-        wregs[AX] = tmp;                                                       \
-        break;                                                                 \
+#define XCHG_AX_WR(reg)                                                                  \
+    {                                                                                    \
+        uint16_t tmp = wregs[reg];                                                       \
+        wregs[reg] = wregs[AX];                                                          \
+        wregs[AX] = tmp;                                                                 \
+        break;                                                                           \
     }
 
-#define INC_WR(reg)                                                            \
-    {                                                                          \
-        uint16_t tmp = wregs[reg] + 1;                                         \
-        OF = tmp == 0x8000;                                                    \
-        AF = (tmp ^ (tmp - 1)) & 0x10;                                         \
-        SetZFW(tmp);                                                           \
-        SetSFW(tmp);                                                           \
-        SetPF(tmp);                                                            \
-        wregs[reg] = tmp;                                                      \
-        break;                                                                 \
+#define INC_WR(reg)                                                                      \
+    {                                                                                    \
+        uint16_t tmp = wregs[reg] + 1;                                                   \
+        OF = tmp == 0x8000;                                                              \
+        AF = (tmp ^ (tmp - 1)) & 0x10;                                                   \
+        SetZFW(tmp);                                                                     \
+        SetSFW(tmp);                                                                     \
+        SetPF(tmp);                                                                      \
+        wregs[reg] = tmp;                                                                \
+        break;                                                                           \
     }
 
-#define DEC_WR(reg)                                                            \
-    {                                                                          \
-        uint16_t tmp = wregs[reg] - 1;                                         \
-        OF = tmp == 0x7FFF;                                                    \
-        AF = (tmp ^ (tmp + 1)) & 0x10;                                         \
-        SetZFW(tmp);                                                           \
-        SetSFW(tmp);                                                           \
-        SetPF(tmp);                                                            \
-        wregs[reg] = tmp;                                                      \
-        break;                                                                 \
+#define DEC_WR(reg)                                                                      \
+    {                                                                                    \
+        uint16_t tmp = wregs[reg] - 1;                                                   \
+        OF = tmp == 0x7FFF;                                                              \
+        AF = (tmp ^ (tmp + 1)) & 0x10;                                                   \
+        SetZFW(tmp);                                                                     \
+        SetSFW(tmp);                                                                     \
+        SetPF(tmp);                                                                      \
+        wregs[reg] = tmp;                                                                \
+        break;                                                                           \
     }
 
 static uint8_t FETCH_B(void)
@@ -200,42 +200,42 @@ static uint16_t FETCH_W(void)
     return x;
 }
 
-#define GET_br8()                                                              \
-    int ModRM = FETCH_B();                                                     \
-    uint8_t src = GetModRMRegB(ModRM);                                         \
+#define GET_br8()                                                                        \
+    int ModRM = FETCH_B();                                                               \
+    uint8_t src = GetModRMRegB(ModRM);                                                   \
     uint8_t dest = GetModRMRMB(ModRM)
 
 #define SET_br8() SetModRMRMB(ModRM, dest)
 
-#define GET_r8b()                                                              \
-    int ModRM = FETCH_B();                                                     \
-    uint8_t dest = GetModRMRegB(ModRM);                                        \
+#define GET_r8b()                                                                        \
+    int ModRM = FETCH_B();                                                               \
+    uint8_t dest = GetModRMRegB(ModRM);                                                  \
     uint8_t src = GetModRMRMB(ModRM)
 
 #define SET_r8b() SetModRMRegB(ModRM, dest)
 
-#define GET_ald8()                                                             \
-    uint8_t dest = wregs[AX] & 0xFF;                                           \
+#define GET_ald8()                                                                       \
+    uint8_t dest = wregs[AX] & 0xFF;                                                     \
     uint8_t src = FETCH_B()
 
 #define SET_ald8() wregs[AX] = (wregs[AX] & 0xFF00) | (dest & 0x00FF)
 
-#define GET_axd16()                                                            \
-    uint16_t src = FETCH_W();                                                  \
+#define GET_axd16()                                                                      \
+    uint16_t src = FETCH_W();                                                            \
     uint16_t dest = wregs[AX];
 
 #define SET_axd16() wregs[AX] = dest
 
-#define GET_wr16()                                                             \
-    int ModRM = FETCH_B();                                                     \
-    uint16_t src = GetModRMRegW(ModRM);                                        \
+#define GET_wr16()                                                                       \
+    int ModRM = FETCH_B();                                                               \
+    uint16_t src = GetModRMRegW(ModRM);                                                  \
     uint16_t dest = GetModRMRMW(ModRM)
 
 #define SET_wr16() SetModRMRMW(ModRM, dest)
 
-#define GET_r16w()                                                             \
-    int ModRM = FETCH_B();                                                     \
-    uint16_t dest = GetModRMRegW(ModRM);                                       \
+#define GET_r16w()                                                                       \
+    int ModRM = FETCH_B();                                                               \
+    uint16_t dest = GetModRMRegW(ModRM);                                                 \
     uint16_t src = GetModRMRMW(ModRM)
 
 #define SET_r16w() SetModRMRegW(ModRM, dest)
@@ -299,7 +299,7 @@ static void SetModRMRegB(unsigned ModRM, uint8_t val)
         wregs[reg] = (wregs[reg] & 0xFF00) | val;
 }
 
-#define GetModRMRegW(ModRM) (wregs[(ModRM & 0x38) >> 3])
+#define GetModRMRegW(ModRM)      (wregs[(ModRM & 0x38) >> 3])
 #define SetModRMRegW(ModRM, val) wregs[(ModRM & 0x38) >> 3] = val;
 
 // Used on LEA instruction
@@ -331,7 +331,7 @@ static uint16_t GetModRMOffset(unsigned ModRM)
     case 0x85: return FETCH_W() + wregs[DI];
     case 0x86: return FETCH_W() + wregs[BP];
     case 0x87: return FETCH_W() + wregs[BX];
-    default:   return 0; // TODO: illegal instruction
+    default: return 0; // TODO: illegal instruction
     }
 }
 
@@ -355,8 +355,7 @@ static uint32_t GetModRMAddress(unsigned ModRM)
     case 0x81:
     case 0x84:
     case 0x85:
-    case 0x87:
-        return GetAbsAddrSeg(DS, disp);
+    case 0x87: return GetAbsAddrSeg(DS, disp);
     case 0x02:
     case 0x03:
     case 0x42:
@@ -364,10 +363,8 @@ static uint32_t GetModRMAddress(unsigned ModRM)
     case 0x46:
     case 0x82:
     case 0x83:
-    case 0x86:
-        return GetAbsAddrSeg(SS, disp);
-    default:
-        return disp; // TODO: illegal instruction
+    case 0x86: return GetAbsAddrSeg(SS, disp);
+    default: return disp; // TODO: illegal instruction
     }
 }
 
@@ -499,238 +496,238 @@ static void handle_irq(void)
     }
 }
 
-#define ADD_8()                                                                \
-    unsigned tmp = dest + src;                                                 \
-    OF = (tmp ^ src) & (tmp ^ dest) & 0x80;                                    \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    CF = tmp >> 8;                                                             \
-    dest = tmp;                                                                \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define ADD_8()                                                                          \
+    unsigned tmp = dest + src;                                                           \
+    OF = (tmp ^ src) & (tmp ^ dest) & 0x80;                                              \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    CF = tmp >> 8;                                                                       \
+    dest = tmp;                                                                          \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest)
 
-#define ADD_16()                                                               \
-    unsigned tmp = dest + src;                                                 \
-    OF = (tmp ^ src) & (tmp ^ dest) & 0x8000;                                  \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    CF = tmp >> 16;                                                            \
-    dest = tmp;                                                                \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define ADD_16()                                                                         \
+    unsigned tmp = dest + src;                                                           \
+    OF = (tmp ^ src) & (tmp ^ dest) & 0x8000;                                            \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    CF = tmp >> 16;                                                                      \
+    dest = tmp;                                                                          \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest)
 
-#define ADC_8()                                                                \
-    unsigned tmp = dest + src + CF;                                            \
-    OF = (tmp ^ src) & (tmp ^ dest) & 0x80;                                    \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    CF = tmp >> 8;                                                             \
-    dest = tmp;                                                                \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define ADC_8()                                                                          \
+    unsigned tmp = dest + src + CF;                                                      \
+    OF = (tmp ^ src) & (tmp ^ dest) & 0x80;                                              \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    CF = tmp >> 8;                                                                       \
+    dest = tmp;                                                                          \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest);
 
-#define ADC_16()                                                               \
-    unsigned tmp = dest + src + CF;                                            \
-    OF = (tmp ^ src) & (tmp ^ dest) & 0x8000;                                  \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    CF = tmp >> 16;                                                            \
-    dest = tmp;                                                                \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define ADC_16()                                                                         \
+    unsigned tmp = dest + src + CF;                                                      \
+    OF = (tmp ^ src) & (tmp ^ dest) & 0x8000;                                            \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    CF = tmp >> 16;                                                                      \
+    dest = tmp;                                                                          \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest);
 
-#define SBB_8()                                                                \
-    unsigned tmp = dest - src - CF;                                            \
-    CF = (tmp & 0x100) == 0x100;                                               \
-    OF = (dest ^ src) & (dest ^ tmp) & 0x80;                                   \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    dest = tmp;                                                                \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define SBB_8()                                                                          \
+    unsigned tmp = dest - src - CF;                                                      \
+    CF = (tmp & 0x100) == 0x100;                                                         \
+    OF = (dest ^ src) & (dest ^ tmp) & 0x80;                                             \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    dest = tmp;                                                                          \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest);
 
-#define SBB_16()                                                               \
-    unsigned tmp = dest - src - CF;                                            \
-    CF = (tmp & 0x10000) == 0x10000;                                           \
-    OF = (dest ^ src) & (dest ^ tmp) & 0x8000;                                 \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    dest = tmp;                                                                \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define SBB_16()                                                                         \
+    unsigned tmp = dest - src - CF;                                                      \
+    CF = (tmp & 0x10000) == 0x10000;                                                     \
+    OF = (dest ^ src) & (dest ^ tmp) & 0x8000;                                           \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    dest = tmp;                                                                          \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest);
 
-#define SUB_8()                                                                \
-    unsigned tmp = dest - src;                                                 \
-    CF = (tmp & 0x100) == 0x100;                                               \
-    OF = (dest ^ src) & (dest ^ tmp) & 0x80;                                   \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    dest = tmp;                                                                \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define SUB_8()                                                                          \
+    unsigned tmp = dest - src;                                                           \
+    CF = (tmp & 0x100) == 0x100;                                                         \
+    OF = (dest ^ src) & (dest ^ tmp) & 0x80;                                             \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    dest = tmp;                                                                          \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest)
 
-#define SUB_16()                                                               \
-    unsigned tmp = dest - src;                                                 \
-    CF = (tmp & 0x10000) == 0x10000;                                           \
-    OF = (dest ^ src) & (dest ^ tmp) & 0x8000;                                 \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    dest = tmp;                                                                \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define SUB_16()                                                                         \
+    unsigned tmp = dest - src;                                                           \
+    CF = (tmp & 0x10000) == 0x10000;                                                     \
+    OF = (dest ^ src) & (dest ^ tmp) & 0x8000;                                           \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    dest = tmp;                                                                          \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest);
 
-#define CMP_8()                                                                \
-    uint16_t tmp = dest - src;                                                 \
-    CF = (tmp & 0x100) == 0x100;                                               \
-    OF = (dest ^ src) & (dest ^ tmp) & 0x80;                                   \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    SetZFB(tmp);                                                               \
-    SetSFB(tmp);                                                               \
+#define CMP_8()                                                                          \
+    uint16_t tmp = dest - src;                                                           \
+    CF = (tmp & 0x100) == 0x100;                                                         \
+    OF = (dest ^ src) & (dest ^ tmp) & 0x80;                                             \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    SetZFB(tmp);                                                                         \
+    SetSFB(tmp);                                                                         \
     SetPF(tmp);
 
-#define CMP_16()                                                               \
-    unsigned tmp = dest - src;                                                 \
-    CF = (tmp & 0x10000) == 0x10000;                                           \
-    OF = (dest ^ src) & (dest ^ tmp) & 0x8000;                                 \
-    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                    \
-    SetZFW(tmp);                                                               \
-    SetSFW(tmp);                                                               \
+#define CMP_16()                                                                         \
+    unsigned tmp = dest - src;                                                           \
+    CF = (tmp & 0x10000) == 0x10000;                                                     \
+    OF = (dest ^ src) & (dest ^ tmp) & 0x8000;                                           \
+    AF = (tmp ^ src ^ dest) & 0x10 ? 1 : 0;                                              \
+    SetZFW(tmp);                                                                         \
+    SetSFW(tmp);                                                                         \
     SetPF(tmp);
 
-#define OR_8(op)                                                               \
-    dest |= src;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define OR_8(op)                                                                         \
+    dest |= src;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest);
 
-#define OR_16(op)                                                              \
-    dest |= src;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define OR_16(op)                                                                        \
+    dest |= src;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest);
 
-#define AND_8(op)                                                              \
-    dest &= src;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define AND_8(op)                                                                        \
+    dest &= src;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest);
 
-#define AND_16(op)                                                             \
-    dest &= src;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define AND_16(op)                                                                       \
+    dest &= src;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest);
 
-#define XOR_8(op)                                                              \
-    dest ^= src;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFB(dest);                                                              \
-    SetSFB(dest);                                                              \
+#define XOR_8(op)                                                                        \
+    dest ^= src;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFB(dest);                                                                        \
+    SetSFB(dest);                                                                        \
     SetPF(dest);
 
-#define XOR_16(op)                                                             \
-    dest ^= src;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFW(dest);                                                              \
-    SetSFW(dest);                                                              \
+#define XOR_16(op)                                                                       \
+    dest ^= src;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFW(dest);                                                                        \
+    SetSFW(dest);                                                                        \
     SetPF(dest);
 
-#define TEST_8(op)                                                             \
-    src &= dest;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFB(src);                                                               \
-    SetSFB(src);                                                               \
+#define TEST_8(op)                                                                       \
+    src &= dest;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFB(src);                                                                         \
+    SetSFB(src);                                                                         \
     SetPF(src);
 
-#define TEST_16(op)                                                            \
-    src &= dest;                                                               \
-    CF = OF = AF = 0;                                                          \
-    SetZFW(src);                                                               \
-    SetSFW(src);                                                               \
+#define TEST_16(op)                                                                      \
+    src &= dest;                                                                         \
+    CF = OF = AF = 0;                                                                    \
+    SetZFW(src);                                                                         \
+    SetSFW(src);                                                                         \
     SetPF(src);
 
-#define XCHG_8(op)                                                             \
-    uint8_t tmp = dest;                                                        \
-    dest = src;                                                                \
+#define XCHG_8(op)                                                                       \
+    uint8_t tmp = dest;                                                                  \
+    dest = src;                                                                          \
     src = tmp;
 
-#define XCHG_16(op)                                                            \
-    uint16_t tmp = dest;                                                       \
-    dest = src;                                                                \
+#define XCHG_16(op)                                                                      \
+    uint16_t tmp = dest;                                                                 \
+    dest = src;                                                                          \
     src = tmp;
 
 #define MOV_8(op) dest = src;
 
 #define MOV_16(op) dest = src;
 
-#define OP_br8(op)                                                             \
-    {                                                                          \
-        GET_br8();                                                             \
-        op##_8();                                                              \
-        SET_br8();                                                             \
-    }                                                                          \
+#define OP_br8(op)                                                                       \
+    {                                                                                    \
+        GET_br8();                                                                       \
+        op##_8();                                                                        \
+        SET_br8();                                                                       \
+    }                                                                                    \
     break;
 
-#define OP_r8b(op)                                                             \
-    {                                                                          \
-        GET_r8b();                                                             \
-        op##_8();                                                              \
-        SET_r8b();                                                             \
-    }                                                                          \
+#define OP_r8b(op)                                                                       \
+    {                                                                                    \
+        GET_r8b();                                                                       \
+        op##_8();                                                                        \
+        SET_r8b();                                                                       \
+    }                                                                                    \
     break;
 
-#define OP_wr16(op)                                                            \
-    {                                                                          \
-        GET_wr16();                                                            \
-        op##_16();                                                             \
-        SET_wr16();                                                            \
-    }                                                                          \
+#define OP_wr16(op)                                                                      \
+    {                                                                                    \
+        GET_wr16();                                                                      \
+        op##_16();                                                                       \
+        SET_wr16();                                                                      \
+    }                                                                                    \
     break;
 
-#define OP_r16w(op)                                                            \
-    {                                                                          \
-        GET_r16w();                                                            \
-        op##_16();                                                             \
-        SET_r16w();                                                            \
-    }                                                                          \
+#define OP_r16w(op)                                                                      \
+    {                                                                                    \
+        GET_r16w();                                                                      \
+        op##_16();                                                                       \
+        SET_r16w();                                                                      \
+    }                                                                                    \
     break;
 
-#define OP_ald8(op)                                                            \
-    {                                                                          \
-        GET_ald8();                                                            \
-        op##_8();                                                              \
-        SET_ald8();                                                            \
-    }                                                                          \
+#define OP_ald8(op)                                                                      \
+    {                                                                                    \
+        GET_ald8();                                                                      \
+        op##_8();                                                                        \
+        SET_ald8();                                                                      \
+    }                                                                                    \
     break;
 
-#define OP_axd16(op)                                                           \
-    {                                                                          \
-        GET_axd16();                                                           \
-        op##_16();                                                             \
-        SET_axd16();                                                           \
-    }                                                                          \
+#define OP_axd16(op)                                                                     \
+    {                                                                                    \
+        GET_axd16();                                                                     \
+        op##_16();                                                                       \
+        SET_axd16();                                                                     \
+    }                                                                                    \
     break;
 
-#define MOV_BRH(reg)                                                           \
-    wregs[reg] = ((0x00FF & wregs[reg]) | (FETCH_B() << 8));                   \
+#define MOV_BRH(reg)                                                                     \
+    wregs[reg] = ((0x00FF & wregs[reg]) | (FETCH_B() << 8));                             \
     break;
-#define MOV_BRL(reg)                                                           \
-    wregs[reg] = ((0xFF00 & wregs[reg]) | FETCH_B());                          \
+#define MOV_BRL(reg)                                                                     \
+    wregs[reg] = ((0xFF00 & wregs[reg]) | FETCH_B());                                    \
     break;
-#define MOV_WRi(reg)                                                           \
-    wregs[reg] = FETCH_W();                                                    \
+#define MOV_WRi(reg)                                                                     \
+    wregs[reg] = FETCH_W();                                                              \
     break;
 
-#define SEG_OVERRIDE(seg)                                                      \
-    {                                                                          \
-        segment_override = seg;                                                \
-        do_instruction(FETCH_B());                                             \
-        segment_override = NoSeg;                                              \
-    }                                                                          \
+#define SEG_OVERRIDE(seg)                                                                \
+    {                                                                                    \
+        segment_override = seg;                                                          \
+        do_instruction(FETCH_B());                                                       \
+        segment_override = NoSeg;                                                        \
+    }                                                                                    \
     break;
 
 static void i_undefined(void)
@@ -832,13 +829,13 @@ static void i_aas(void)
     wregs[AX] = ax;
 }
 
-#define IMUL_2                                                                 \
-    uint32_t result = (int16_t)src * (int16_t)mult;                            \
-    dest = result & 0xFFFF;                                                    \
-    SetSFW(dest);                                                              \
-    SetZFW(dest);                                                              \
-    SetPF(dest);                                                               \
-    result &= 0xFFFF8000;                                                      \
+#define IMUL_2                                                                           \
+    uint32_t result = (int16_t)src * (int16_t)mult;                                      \
+    dest = result & 0xFFFF;                                                              \
+    SetSFW(dest);                                                                        \
+    SetZFW(dest);                                                                        \
+    SetPF(dest);                                                                         \
+    result &= 0xFFFF8000;                                                                \
     CF = OF = ((result != 0) && (result != 0xFFFF8000))
 
 static void i_imul_r16w_d16(void)
@@ -1908,35 +1905,35 @@ static void exit_early_rep(uint16_t count)
 }
 
 // Executes unconditional REP on the given ins
-#define REP_COUNT(ins) \
-    if(ins_per_ms)                                                 \
-    {                                                              \
-        for(; count > 0; count--)                                  \
-        {                                                          \
-            if(wregs[CX] != count && num_ins_exec++ >= ins_per_ms) \
-                return exit_early_rep(count);                      \
-            ins();                                                 \
-        }                                                          \
-    }                                                              \
-    else                                                           \
-        for(; count > 0; count--)                                  \
-            ins();                                                 \
-    wregs[CX] = count;                                             \
+#define REP_COUNT(ins)                                                                   \
+    if(ins_per_ms)                                                                       \
+    {                                                                                    \
+        for(; count > 0; count--)                                                        \
+        {                                                                                \
+            if(wregs[CX] != count && num_ins_exec++ >= ins_per_ms)                       \
+                return exit_early_rep(count);                                            \
+            ins();                                                                       \
+        }                                                                                \
+    }                                                                                    \
+    else                                                                                 \
+        for(; count > 0; count--)                                                        \
+            ins();                                                                       \
+    wregs[CX] = count;
 
 // Executes conditional REP on the given ins
-#define REP_CONDITION(ins) \
-    if(ins_per_ms)                                                 \
-    {                                                              \
-        for(ZF = flagval; (ZF == flagval) && (count > 0); count--) \
-        {                                                          \
-            if(wregs[CX] != count && num_ins_exec++ >= ins_per_ms) \
-                return exit_early_rep(count);                      \
-            ins();                                                 \
-        }                                                          \
-    }                                                              \
-    else                                                           \
-        for(ZF = flagval; (ZF == flagval) && (count > 0); count--) \
-            ins();                                                 \
+#define REP_CONDITION(ins)                                                               \
+    if(ins_per_ms)                                                                       \
+    {                                                                                    \
+        for(ZF = flagval; (ZF == flagval) && (count > 0); count--)                       \
+        {                                                                                \
+            if(wregs[CX] != count && num_ins_exec++ >= ins_per_ms)                       \
+                return exit_early_rep(count);                                            \
+            ins();                                                                       \
+        }                                                                                \
+    }                                                                                    \
+    else                                                                                 \
+        for(ZF = flagval; (ZF == flagval) && (count > 0); count--)                       \
+            ins();                                                                       \
     wregs[CX] = count;
 
 static void rep(int flagval)
@@ -1968,50 +1965,21 @@ static void rep(int flagval)
         rep(flagval);
         segment_override = NoSeg;
         break;
-    case 0x6c: /* REP INSB */
-        REP_COUNT(i_insb);
-        break;
-    case 0x6d: /* REP INSW */
-        REP_COUNT(i_insw);
-        break;
-    case 0x6e: /* REP OUTSB */
-        REP_COUNT(i_outsb);
-        break;
-    case 0x6f: /* REP OUTSW */
-        REP_COUNT(i_outsw);
-        break;
-    case 0xa4: /* REP MOVSB */
-        REP_COUNT(i_movsb);
-        break;
-    case 0xa5: /* REP MOVSW */
-        REP_COUNT(i_movsw);
-        break;
-    case 0xa6: /* REP(N)E CMPSB */
-        REP_CONDITION(i_cmpsb);
-        break;
-    case 0xa7: /* REP(N)E CMPSW */
-        REP_CONDITION(i_cmpsw);
-        break;
-    case 0xaa: /* REP STOSB */
-        REP_COUNT(i_stosb);
-        break;
-    case 0xab: /* REP LODSW */
-        REP_COUNT(i_stosw);
-        break;
-    case 0xac: /* REP LODSB */
-        REP_COUNT(i_lodsb);
-        break;
-    case 0xad: /* REP LODSW */
-        REP_COUNT(i_lodsw);
-        break;
-    case 0xae: /* REP(N)E SCASB */
-        REP_CONDITION(i_scasb);
-        break;
-    case 0xaf: /* REP(N)E SCASW */
-        REP_CONDITION(i_scasw);
-        break;
-    default: /* Ignore REP */
-        do_instruction(next);
+    case 0x6c: /* REP INSB */ REP_COUNT(i_insb); break;
+    case 0x6d: /* REP INSW */ REP_COUNT(i_insw); break;
+    case 0x6e: /* REP OUTSB */ REP_COUNT(i_outsb); break;
+    case 0x6f: /* REP OUTSW */ REP_COUNT(i_outsw); break;
+    case 0xa4: /* REP MOVSB */ REP_COUNT(i_movsb); break;
+    case 0xa5: /* REP MOVSW */ REP_COUNT(i_movsw); break;
+    case 0xa6: /* REP(N)E CMPSB */ REP_CONDITION(i_cmpsb); break;
+    case 0xa7: /* REP(N)E CMPSW */ REP_CONDITION(i_cmpsw); break;
+    case 0xaa: /* REP STOSB */ REP_COUNT(i_stosb); break;
+    case 0xab: /* REP LODSW */ REP_COUNT(i_stosw); break;
+    case 0xac: /* REP LODSB */ REP_COUNT(i_lodsb); break;
+    case 0xad: /* REP LODSW */ REP_COUNT(i_lodsw); break;
+    case 0xae: /* REP(N)E SCASB */ REP_CONDITION(i_scasb); break;
+    case 0xaf: /* REP(N)E SCASW */ REP_CONDITION(i_scasw); break;
+    default: /* Ignore REP */ do_instruction(next);
     }
 }
 
@@ -2030,9 +1998,7 @@ static void i_f6pre(void)
         SetSFB(dest);
         SetPF(dest);
         break;
-    case 0x10: /* NOT Eb */
-        SetModRMRMB(ModRM, ~dest);
-        break;
+    case 0x10: /* NOT Eb */ SetModRMRMB(ModRM, ~dest); break;
     case 0x18: /* NEG Eb */
         dest = 0x100 - dest;
         CF = (dest != 0);
@@ -2104,9 +2070,7 @@ static void i_f7pre(void)
         SetPF(dest);
         break;
 
-    case 0x10: /* NOT Ew */
-        SetModRMRMW(ModRM, ~dest);
-        break;
+    case 0x10: /* NOT Ew */ SetModRMRMW(ModRM, ~dest); break;
 
     case 0x18: /* NEG Ew */
         dest = 0x10000 - dest;
@@ -2271,18 +2235,13 @@ static void i_ffpre(void)
         ip = dest;
         sregs[CS] = GetMemAbsW(ModRMAddress + 2);
         break;
-    case 0x20: /* JMP ea */
-        ip = dest;
-        break;
+    case 0x20: /* JMP ea */ ip = dest; break;
     case 0x28: /* JMP FAR ea */
         ip = dest;
         sregs[CS] = GetMemAbsW(ModRMAddress + 2);
         break;
-    case 0x30: /* PUSH ea */
-        PushWord(dest);
-        break;
-    case 0x38:
-        i_undefined();
+    case 0x30: /* PUSH ea */ PushWord(dest); break;
+    case 0x38: i_undefined();
     }
 }
 
@@ -2342,32 +2301,32 @@ static void do_instruction(uint8_t code)
     case 0x03: OP_r16w(ADD);
     case 0x04: OP_ald8(ADD);
     case 0x05: OP_axd16(ADD);
-    case 0x06: PushWord(sregs[ES]);                            break;
-    case 0x07: sregs[ES] = PopWord();                          break;
+    case 0x06: PushWord(sregs[ES]); break;
+    case 0x07: sregs[ES] = PopWord(); break;
     case 0x08: OP_br8(OR);
     case 0x09: OP_wr16(OR);
     case 0x0A: OP_r8b(OR);
     case 0x0B: OP_r16w(OR);
     case 0x0C: OP_ald8(OR);
     case 0x0D: OP_axd16(OR);
-    case 0x0e: PushWord(sregs[CS]);                            break;
-    case 0x0f: i_undefined();                                  break;
+    case 0x0e: PushWord(sregs[CS]); break;
+    case 0x0f: i_undefined(); break;
     case 0x10: OP_br8(ADC);
     case 0x11: OP_wr16(ADC);
     case 0x12: OP_r8b(ADC);
     case 0x13: OP_r16w(ADC);
     case 0x14: OP_ald8(ADC);
     case 0x15: OP_axd16(ADC);
-    case 0x16: PushWord(sregs[SS]);                            break;
-    case 0x17: sregs[SS] = PopWord();                          break;
+    case 0x16: PushWord(sregs[SS]); break;
+    case 0x17: sregs[SS] = PopWord(); break;
     case 0x18: OP_br8(SBB);
     case 0x19: OP_wr16(SBB);
     case 0x1A: OP_r8b(SBB);
     case 0x1B: OP_r16w(SBB);
     case 0x1C: OP_ald8(SBB);
     case 0x1D: OP_axd16(SBB);
-    case 0x1e: PushWord(sregs[DS]);                            break;
-    case 0x1f: sregs[DS] = PopWord();                          break;
+    case 0x1e: PushWord(sregs[DS]); break;
+    case 0x1f: sregs[DS] = PopWord(); break;
     case 0x20: OP_br8(AND);
     case 0x21: OP_wr16(AND);
     case 0x22: OP_r8b(AND);
@@ -2375,7 +2334,7 @@ static void do_instruction(uint8_t code)
     case 0x24: OP_ald8(AND);
     case 0x25: OP_axd16(AND);
     case 0x26: SEG_OVERRIDE(ES);
-    case 0x27: i_daa();                                        break;
+    case 0x27: i_daa(); break;
     case 0x28: OP_br8(SUB);
     case 0x29: OP_wr16(SUB);
     case 0x2A: OP_r8b(SUB);
@@ -2383,7 +2342,7 @@ static void do_instruction(uint8_t code)
     case 0x2C: OP_ald8(SUB);
     case 0x2D: OP_axd16(SUB);
     case 0x2E: SEG_OVERRIDE(CS);
-    case 0x2f: i_das();                                        break;
+    case 0x2f: i_das(); break;
     case 0x30: OP_br8(XOR);
     case 0x31: OP_wr16(XOR);
     case 0x32: OP_r8b(XOR);
@@ -2391,7 +2350,7 @@ static void do_instruction(uint8_t code)
     case 0x34: OP_ald8(XOR);
     case 0x35: OP_axd16(XOR);
     case 0x36: SEG_OVERRIDE(SS);
-    case 0x37: i_aaa();                                        break;
+    case 0x37: i_aaa(); break;
     case 0x38: OP_br8(CMP);
     case 0x39: OP_wr16(CMP);
     case 0x3A: OP_r8b(CMP);
@@ -2399,7 +2358,7 @@ static void do_instruction(uint8_t code)
     case 0x3C: OP_ald8(CMP);
     case 0x3D: OP_axd16(CMP);
     case 0x3E: SEG_OVERRIDE(DS);
-    case 0x3f: i_aas();                                        break;
+    case 0x3f: i_aas(); break;
     case 0x40: INC_WR(AX);
     case 0x41: INC_WR(CX);
     case 0x42: INC_WR(DX);
@@ -2432,55 +2391,55 @@ static void do_instruction(uint8_t code)
     case 0x5d: POP_WR(BP);
     case 0x5e: POP_WR(SI);
     case 0x5f: POP_WR(DI);
-    case 0x60: i_pusha();                                      break; /* 186 */
-    case 0x61: i_popa();                                       break; /* 186 */
-    case 0x62: i_bound();                                      break; /* 186 */
-    case 0x63: i_undefined();                                  break;
-    case 0x64: i_undefined();                                  break;
-    case 0x65: i_undefined();                                  break;
-    case 0x66: i_undefined();                                  break;
-    case 0x67: i_undefined();                                  break;
-    case 0x68: PushWord(FETCH_W());                            break; /* 186 */
-    case 0x69: i_imul_r16w_d16();                              break; /* 186 */
-    case 0x6a: PushWord((int8_t)FETCH_B());                    break; /* 186 */
-    case 0x6b: i_imul_r16w_d8();                               break; /* 186 */
-    case 0x6c: i_insb();                                       break; /* 186 */
-    case 0x6d: i_insw();                                       break; /* 186 */
-    case 0x6e: i_outsb();                                      break; /* 186 */
-    case 0x6f: i_outsw();                                      break; /* 186 */
-    case 0x70: do_cjump(OF);                                   break;
-    case 0x71: do_cjump(!OF);                                  break;
-    case 0x72: do_cjump(CF);                                   break;
-    case 0x73: do_cjump(!CF);                                  break;
-    case 0x74: do_cjump(ZF);                                   break;
-    case 0x75: do_cjump(!ZF);                                  break;
-    case 0x76: do_cjump(CF || ZF);                             break;
-    case 0x77: do_cjump(!CF && !ZF);                           break;
-    case 0x78: do_cjump(SF);                                   break;
-    case 0x79: do_cjump(!SF);                                  break;
-    case 0x7a: do_cjump(PF);                                   break;
-    case 0x7b: do_cjump(!PF);                                  break;
-    case 0x7c: do_cjump((!SF != !OF) && !ZF);                  break;
-    case 0x7d: do_cjump((!SF == !OF) || ZF);                   break;
-    case 0x7e: do_cjump((!SF != !OF) || ZF);                   break;
-    case 0x7f: do_cjump((!SF == !OF) && !ZF);                  break;
-    case 0x80: i_80pre();                                      break;
-    case 0x81: i_81pre();                                      break;
-    case 0x82: i_82pre();                                      break;
-    case 0x83: i_83pre();                                      break;
+    case 0x60: i_pusha(); break; /* 186 */
+    case 0x61: i_popa(); break;  /* 186 */
+    case 0x62: i_bound(); break; /* 186 */
+    case 0x63: i_undefined(); break;
+    case 0x64: i_undefined(); break;
+    case 0x65: i_undefined(); break;
+    case 0x66: i_undefined(); break;
+    case 0x67: i_undefined(); break;
+    case 0x68: PushWord(FETCH_W()); break;         /* 186 */
+    case 0x69: i_imul_r16w_d16(); break;           /* 186 */
+    case 0x6a: PushWord((int8_t)FETCH_B()); break; /* 186 */
+    case 0x6b: i_imul_r16w_d8(); break;            /* 186 */
+    case 0x6c: i_insb(); break;                    /* 186 */
+    case 0x6d: i_insw(); break;                    /* 186 */
+    case 0x6e: i_outsb(); break;                   /* 186 */
+    case 0x6f: i_outsw(); break;                   /* 186 */
+    case 0x70: do_cjump(OF); break;
+    case 0x71: do_cjump(!OF); break;
+    case 0x72: do_cjump(CF); break;
+    case 0x73: do_cjump(!CF); break;
+    case 0x74: do_cjump(ZF); break;
+    case 0x75: do_cjump(!ZF); break;
+    case 0x76: do_cjump(CF || ZF); break;
+    case 0x77: do_cjump(!CF && !ZF); break;
+    case 0x78: do_cjump(SF); break;
+    case 0x79: do_cjump(!SF); break;
+    case 0x7a: do_cjump(PF); break;
+    case 0x7b: do_cjump(!PF); break;
+    case 0x7c: do_cjump((!SF != !OF) && !ZF); break;
+    case 0x7d: do_cjump((!SF == !OF) || ZF); break;
+    case 0x7e: do_cjump((!SF != !OF) || ZF); break;
+    case 0x7f: do_cjump((!SF == !OF) && !ZF); break;
+    case 0x80: i_80pre(); break;
+    case 0x81: i_81pre(); break;
+    case 0x82: i_82pre(); break;
+    case 0x83: i_83pre(); break;
     case 0x84: OP_br8(TEST);
     case 0x85: OP_wr16(TEST);
-    case 0x86: i_xchg_br8();                                   break;
-    case 0x87: i_xchg_wr16();                                  break;
+    case 0x86: i_xchg_br8(); break;
+    case 0x87: i_xchg_wr16(); break;
     case 0x88: OP_br8(MOV);
     case 0x89: OP_wr16(MOV);
     case 0x8a: OP_r8b(MOV);
     case 0x8b: OP_r16w(MOV);
-    case 0x8c: i_mov_wsreg();                                  break;
-    case 0x8d: i_lea();                                        break;
-    case 0x8e: i_mov_sregw();                                  break;
-    case 0x8f: i_popw();                                       break;
-    case 0x90: /* NOP */                                       break;
+    case 0x8c: i_mov_wsreg(); break;
+    case 0x8d: i_lea(); break;
+    case 0x8e: i_mov_sregw(); break;
+    case 0x8f: i_popw(); break;
+    case 0x90: /* NOP */ break;
     case 0x91: XCHG_AX_WR(CX);
     case 0x92: XCHG_AX_WR(DX);
     case 0x93: XCHG_AX_WR(BX);
@@ -2488,30 +2447,30 @@ static void do_instruction(uint8_t code)
     case 0x95: XCHG_AX_WR(BP);
     case 0x96: XCHG_AX_WR(SI);
     case 0x97: XCHG_AX_WR(DI);
-    case 0x98: wregs[AX] = (int8_t)(0xFF & wregs[AX]);         break;
-    case 0x99: wregs[DX] = (wregs[AX] & 0x8000) ? 0xffff : 0;  break;
-    case 0x9a: i_call_far();                                   break;
-    case 0x9b: /* WAIT */                                      break;
-    case 0x9c: PushWord(CompressFlags());                      break;
-    case 0x9d: do_popf();                                      break;
-    case 0x9e: i_sahf();                                       break;
-    case 0x9f: i_lahf();                                       break;
-    case 0xa0: i_mov_aldisp();                                 break;
-    case 0xa1: i_mov_axdisp();                                 break;
-    case 0xa2: i_mov_dispal();                                 break;
-    case 0xa3: i_mov_dispax();                                 break;
-    case 0xa4: i_movsb();                                      break;
-    case 0xa5: i_movsw();                                      break;
-    case 0xa6: i_cmpsb();                                      break;
-    case 0xa7: i_cmpsw();                                      break;
+    case 0x98: wregs[AX] = (int8_t)(0xFF & wregs[AX]); break;
+    case 0x99: wregs[DX] = (wregs[AX] & 0x8000) ? 0xffff : 0; break;
+    case 0x9a: i_call_far(); break;
+    case 0x9b: /* WAIT */ break;
+    case 0x9c: PushWord(CompressFlags()); break;
+    case 0x9d: do_popf(); break;
+    case 0x9e: i_sahf(); break;
+    case 0x9f: i_lahf(); break;
+    case 0xa0: i_mov_aldisp(); break;
+    case 0xa1: i_mov_axdisp(); break;
+    case 0xa2: i_mov_dispal(); break;
+    case 0xa3: i_mov_dispax(); break;
+    case 0xa4: i_movsb(); break;
+    case 0xa5: i_movsw(); break;
+    case 0xa6: i_cmpsb(); break;
+    case 0xa7: i_cmpsw(); break;
     case 0xa8: OP_ald8(TEST);
     case 0xa9: OP_axd16(TEST);
-    case 0xaa: i_stosb();                                      break;
-    case 0xab: i_stosw();                                      break;
-    case 0xac: i_lodsb();                                      break;
-    case 0xad: i_lodsw();                                      break;
-    case 0xae: i_scasb();                                      break;
-    case 0xaf: i_scasw();                                      break;
+    case 0xaa: i_stosb(); break;
+    case 0xab: i_stosw(); break;
+    case 0xac: i_lodsb(); break;
+    case 0xad: i_lodsw(); break;
+    case 0xae: i_scasb(); break;
+    case 0xaf: i_scasw(); break;
     case 0xb0: MOV_BRL(AX);
     case 0xb1: MOV_BRL(CX);
     case 0xb2: MOV_BRL(DX);
@@ -2528,70 +2487,70 @@ static void do_instruction(uint8_t code)
     case 0xbd: MOV_WRi(BP);
     case 0xbe: MOV_WRi(SI);
     case 0xbf: MOV_WRi(DI);
-    case 0xc0: i_c0pre();                                      break; /* 186 */
-    case 0xc1: i_c1pre();                                      break; /* 186 */
-    case 0xc2: i_ret_d16();                                    break;
-    case 0xc3: i_ret();                                        break;
-    case 0xc4: i_les_dw();                                     break;
-    case 0xc5: i_lds_dw();                                     break;
-    case 0xc6: i_mov_bd8();                                    break;
-    case 0xc7: i_mov_wd16();                                   break;
-    case 0xc8: i_enter();                                      break;
-    case 0xc9: i_leave();                                      break;
-    case 0xca: i_retf_d16();                                   break;
-    case 0xcb: do_retf();                                      break;
-    case 0xcc: i_int3();                                       break;
-    case 0xcd: i_int();                                        break;
-    case 0xce: i_into();                                       break;
-    case 0xcf: do_iret();                                      break;
-    case 0xd0: i_d0pre();                                      break;
-    case 0xd1: i_d1pre();                                      break;
-    case 0xd2: i_d2pre();                                      break;
-    case 0xd3: i_d3pre();                                      break;
-    case 0xd4: i_aam();                                        break;
-    case 0xd5: i_aad();                                        break;
-    case 0xd6: i_salc();                                       break;
-    case 0xd7: i_xlat();                                       break;
-    case 0xd8: i_escape();                                     break;
-    case 0xd9: i_escape();                                     break;
-    case 0xda: i_escape();                                     break;
-    case 0xdb: i_escape();                                     break;
-    case 0xdc: i_escape();                                     break;
-    case 0xdd: i_escape();                                     break;
-    case 0xde: i_escape();                                     break;
-    case 0xdf: i_escape();                                     break;
-    case 0xe0: i_loopne();                                     break;
-    case 0xe1: i_loope();                                      break;
-    case 0xe2: i_loop();                                       break;
-    case 0xe3: i_jcxz();                                       break;
-    case 0xe4: i_inal();                                       break;
-    case 0xe5: i_inax();                                       break;
-    case 0xe6: i_outal();                                      break;
-    case 0xe7: i_outax();                                      break;
-    case 0xe8: i_call_d16();                                   break;
-    case 0xe9: i_jmp_d16();                                    break;
-    case 0xea: i_jmp_far();                                    break;
-    case 0xeb: i_jmp_d8();                                     break;
-    case 0xec: i_inaldx();                                     break;
-    case 0xed: i_inaxdx();                                     break;
-    case 0xee: i_outdxal();                                    break;
-    case 0xef: i_outdxax();                                    break;
-    case 0xf0: /* LOCK */                                      break;
-    case 0xf1: i_undefined();                                  break;
-    case 0xf2: rep(0);                                         break;
-    case 0xf3: rep(1);                                         break;
+    case 0xc0: i_c0pre(); break; /* 186 */
+    case 0xc1: i_c1pre(); break; /* 186 */
+    case 0xc2: i_ret_d16(); break;
+    case 0xc3: i_ret(); break;
+    case 0xc4: i_les_dw(); break;
+    case 0xc5: i_lds_dw(); break;
+    case 0xc6: i_mov_bd8(); break;
+    case 0xc7: i_mov_wd16(); break;
+    case 0xc8: i_enter(); break;
+    case 0xc9: i_leave(); break;
+    case 0xca: i_retf_d16(); break;
+    case 0xcb: do_retf(); break;
+    case 0xcc: i_int3(); break;
+    case 0xcd: i_int(); break;
+    case 0xce: i_into(); break;
+    case 0xcf: do_iret(); break;
+    case 0xd0: i_d0pre(); break;
+    case 0xd1: i_d1pre(); break;
+    case 0xd2: i_d2pre(); break;
+    case 0xd3: i_d3pre(); break;
+    case 0xd4: i_aam(); break;
+    case 0xd5: i_aad(); break;
+    case 0xd6: i_salc(); break;
+    case 0xd7: i_xlat(); break;
+    case 0xd8: i_escape(); break;
+    case 0xd9: i_escape(); break;
+    case 0xda: i_escape(); break;
+    case 0xdb: i_escape(); break;
+    case 0xdc: i_escape(); break;
+    case 0xdd: i_escape(); break;
+    case 0xde: i_escape(); break;
+    case 0xdf: i_escape(); break;
+    case 0xe0: i_loopne(); break;
+    case 0xe1: i_loope(); break;
+    case 0xe2: i_loop(); break;
+    case 0xe3: i_jcxz(); break;
+    case 0xe4: i_inal(); break;
+    case 0xe5: i_inax(); break;
+    case 0xe6: i_outal(); break;
+    case 0xe7: i_outax(); break;
+    case 0xe8: i_call_d16(); break;
+    case 0xe9: i_jmp_d16(); break;
+    case 0xea: i_jmp_far(); break;
+    case 0xeb: i_jmp_d8(); break;
+    case 0xec: i_inaldx(); break;
+    case 0xed: i_inaxdx(); break;
+    case 0xee: i_outdxal(); break;
+    case 0xef: i_outdxax(); break;
+    case 0xf0: /* LOCK */ break;
+    case 0xf1: i_undefined(); break;
+    case 0xf2: rep(0); break;
+    case 0xf3: rep(1); break;
     case 0xf4: i_halt();
-    case 0xf5: CF = !CF;                                       break;
-    case 0xf6: i_f6pre();                                      break;
-    case 0xf7: i_f7pre();                                      break;
-    case 0xf8: CF = 0;                                         break;
-    case 0xf9: CF = 1;                                         break;
-    case 0xfa: IF = 0;                                         break;
-    case 0xfb: i_sti();                                        break;
-    case 0xfc: DF = 0;                                         break;
-    case 0xfd: DF = 1;                                         break;
-    case 0xfe: i_fepre();                                      break;
-    case 0xff: i_ffpre();                                      break;
+    case 0xf5: CF = !CF; break;
+    case 0xf6: i_f6pre(); break;
+    case 0xf7: i_f7pre(); break;
+    case 0xf8: CF = 0; break;
+    case 0xf9: CF = 1; break;
+    case 0xfa: IF = 0; break;
+    case 0xfb: i_sti(); break;
+    case 0xfc: DF = 0; break;
+    case 0xfd: DF = 1; break;
+    case 0xfe: i_fepre(); break;
+    case 0xff: i_ffpre(); break;
     };
 }
 
@@ -2632,35 +2591,116 @@ void cpu_usleep(int us)
 }
 
 // Set CPU registers from outside
-void cpuSetAL(unsigned v) { wregs[AX] = (wregs[AX] & 0xFF00) | (v & 0xFF); }
-void cpuSetAX(unsigned v) { wregs[AX] = v; }
-void cpuSetCX(unsigned v) { wregs[CX] = v; }
-void cpuSetDX(unsigned v) { wregs[DX] = v; }
-void cpuSetBX(unsigned v) { wregs[BX] = v; }
-void cpuSetSP(unsigned v) { wregs[SP] = v; }
-void cpuSetBP(unsigned v) { wregs[BP] = v; }
-void cpuSetSI(unsigned v) { wregs[SI] = v; }
-void cpuSetDI(unsigned v) { wregs[DI] = v; }
-void cpuSetES(unsigned v) { sregs[ES] = v; }
-void cpuSetCS(unsigned v) { sregs[CS] = v; }
-void cpuSetSS(unsigned v) { sregs[SS] = v; }
-void cpuSetDS(unsigned v) { sregs[DS] = v; }
-void cpuSetIP(unsigned v) { ip = v; }
+void cpuSetAL(unsigned v)
+{
+    wregs[AX] = (wregs[AX] & 0xFF00) | (v & 0xFF);
+}
+void cpuSetAX(unsigned v)
+{
+    wregs[AX] = v;
+}
+void cpuSetCX(unsigned v)
+{
+    wregs[CX] = v;
+}
+void cpuSetDX(unsigned v)
+{
+    wregs[DX] = v;
+}
+void cpuSetBX(unsigned v)
+{
+    wregs[BX] = v;
+}
+void cpuSetSP(unsigned v)
+{
+    wregs[SP] = v;
+}
+void cpuSetBP(unsigned v)
+{
+    wregs[BP] = v;
+}
+void cpuSetSI(unsigned v)
+{
+    wregs[SI] = v;
+}
+void cpuSetDI(unsigned v)
+{
+    wregs[DI] = v;
+}
+void cpuSetES(unsigned v)
+{
+    sregs[ES] = v;
+}
+void cpuSetCS(unsigned v)
+{
+    sregs[CS] = v;
+}
+void cpuSetSS(unsigned v)
+{
+    sregs[SS] = v;
+}
+void cpuSetDS(unsigned v)
+{
+    sregs[DS] = v;
+}
+void cpuSetIP(unsigned v)
+{
+    ip = v;
+}
 
 // Get CPU registers from outside
-unsigned cpuGetAX(void) { return wregs[AX]; }
-unsigned cpuGetCX(void) { return wregs[CX]; }
-unsigned cpuGetDX(void) { return wregs[DX]; }
-unsigned cpuGetBX(void) { return wregs[BX]; }
-unsigned cpuGetSP(void) { return wregs[SP]; }
-unsigned cpuGetBP(void) { return wregs[BP]; }
-unsigned cpuGetSI(void) { return wregs[SI]; }
-unsigned cpuGetDI(void) { return wregs[DI]; }
-unsigned cpuGetES(void) { return sregs[ES]; }
-unsigned cpuGetCS(void) { return sregs[CS]; }
-unsigned cpuGetSS(void) { return sregs[SS]; }
-unsigned cpuGetDS(void) { return sregs[DS]; }
-unsigned cpuGetIP(void) { return ip; }
+unsigned cpuGetAX(void)
+{
+    return wregs[AX];
+}
+unsigned cpuGetCX(void)
+{
+    return wregs[CX];
+}
+unsigned cpuGetDX(void)
+{
+    return wregs[DX];
+}
+unsigned cpuGetBX(void)
+{
+    return wregs[BX];
+}
+unsigned cpuGetSP(void)
+{
+    return wregs[SP];
+}
+unsigned cpuGetBP(void)
+{
+    return wregs[BP];
+}
+unsigned cpuGetSI(void)
+{
+    return wregs[SI];
+}
+unsigned cpuGetDI(void)
+{
+    return wregs[DI];
+}
+unsigned cpuGetES(void)
+{
+    return sregs[ES];
+}
+unsigned cpuGetCS(void)
+{
+    return sregs[CS];
+}
+unsigned cpuGetSS(void)
+{
+    return sregs[SS];
+}
+unsigned cpuGetDS(void)
+{
+    return sregs[DS];
+}
+unsigned cpuGetIP(void)
+{
+    return ip;
+}
 
 // Address of flags in stack when in interrupt handler
 static uint8_t *flagAddr(void)

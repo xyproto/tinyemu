@@ -27,7 +27,8 @@ void update_timer(void)
 {
     struct timeval tv;
     gettimeofday(&tv, 0);
-    if(start_timer == 0) {
+    if(start_timer == 0)
+    {
         // Create a time_t value at the start of the day, in local time
         struct timeval td = tv;
         struct tm lt;
@@ -100,8 +101,7 @@ static uint16_t get_actual_timer(struct i8253_timer *t)
             return t->load_value - (elapsed % (t->load_value));
         else
             return -(elapsed & 0xFFFF);
-    default:
-        return t->load_value - elapsed;
+    default: return t->load_value - elapsed;
     }
 }
 
@@ -294,8 +294,6 @@ void intr1A(void)
         }
         break;
     }
-    default:
-        debug(debug_int, "UNHANDLED INT 1A, AX=%04x\n", ax);
-        break;
+    default: debug(debug_int, "UNHANDLED INT 1A, AX=%04x\n", ax); break;
     }
 }

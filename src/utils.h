@@ -8,10 +8,10 @@ const char *get_program_exe_path(void);
  * This uses CLOCK_MONOTONIC if available, otherwise uses standard gettimeofday */
 #include <time.h>
 #if defined(CLOCK_MONOTONIC)
-# define EMU_CLOCK_TYPE struct timespec
+#define EMU_CLOCK_TYPE struct timespec
 #else
-# include <sys/time.h>
-# define EMU_CLOCK_TYPE struct timeval
+#include <sys/time.h>
+#define EMU_CLOCK_TYPE struct timeval
 #endif
 
 /* Sets "ret" to the current time. */

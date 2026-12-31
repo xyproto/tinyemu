@@ -1,7 +1,7 @@
 #include "dbg.h"
 #include "env.h"
-#include "version.h"
 #include "os.h"
+#include "version.h"
 
 #include <fcntl.h>
 #include <stdarg.h>

@@ -6,9 +6,9 @@
 #include "dosnames.h"
 #include "emu.h"
 #include "keyb.h"
+#include "os.h"
 #include "timer.h"
 #include "video.h"
-#include "os.h"
 
 #include <errno.h>
 #include <fcntl.h>
@@ -251,11 +251,8 @@ int main(int argc, char **argv)
         // Process options
         switch(flag)
         {
-        case 'h':
-            print_usage();
-        case 'v':
-            print_version();
-            exit(EXIT_SUCCESS);
+        case 'h': print_usage();
+        case 'v': print_version(); exit(EXIT_SUCCESS);
         case 'b':
             bin_load_addr = strtol(opt, &ep, 0);
             if(*ep || bin_load_addr < 0 || bin_load_addr > 0xFFFF0)
@@ -294,8 +291,7 @@ int main(int argc, char **argv)
             }
         }
         break;
-        default:
-            print_usage_error("invalid option '-%c'.", flag);
+        default: print_usage_error("invalid option '-%c'.", flag);
         }
     }
 
