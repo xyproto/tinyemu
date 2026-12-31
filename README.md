@@ -10,15 +10,15 @@ Installation
     make
     sudo make install
 
-The above installs `emu2` into `$(DESTDIR)${PREFIX}/bin/emu2`, this is
-`/usr/bin/emu2` by default.
+The above installs `trun` into `$(DESTDIR)${PREFIX}/bin/trun`, this is
+`/usr/bin/trun` by default.
 
 Using the emulator
 ------------------
 
 To run a DOS `.exe` or `.com` file, simply load it with
 
-    emu2 myprog.exe
+    trun myprog.exe
 
 The emulator accepts some options in the command line and more options as
 environment variables, this allows child process (programs run by your DOS
@@ -26,7 +26,7 @@ program) to inherit the configuration.
 
 The full usage is:
 
-    emu2 [options] <prog.exe> [args...] [-- environment vars]
+    trun [options] <prog.exe> [args...] [-- environment vars]
 
 Options (should be placed *before* the DOS program name):
 - `-h`        Shows a brief help.
@@ -123,7 +123,7 @@ The last is necessary as you will want to to modify the program files afterwards
 The main file is named "TURBO.COM", there is also a "README.COM" to read further
 info, try that:
 
-    $ emu2 README.COM
+    $ trun README.COM
 
 ![Image of README.COM](doc/readme.com.png)
 
@@ -131,7 +131,7 @@ You can press exit to return to the command line. Now, you can configure the com
 as the README said, just load `TINST.COM`, press "S" (screen type), "0" (default), "N"
 (screen does not blink) and "Q" to quit.
 
-    $ emu2 TINST.COM
+    $ trun TINST.COM
 
                        TURBO Pascal installation menu.
                  Choose installation item from the following:
@@ -156,7 +156,7 @@ as the README said, just load `TINST.COM`, press "S" (screen type), "0" (default
 
 Finally, we are ready to run the program:
 
-    $ emu2 TURBO.COM
+    $ trun TURBO.COM
     ----------------------------------------
     TURBO Pascal system        Version 3.02A
                                       PC-DOS
@@ -241,7 +241,7 @@ To install, let's first copy all the contents to one directory:
 
 And now, run the emulator giving the correct paths to simulate a floppy drive:
 
-    $ EMU2_DEFAULT_DRIVE=A EMU2_DRIVE_A=all emu2 all/INSTALL.EXE
+    $ EMU2_DEFAULT_DRIVE=A EMU2_DRIVE_A=all trun all/INSTALL.EXE
 
 ![Image of TP55 INSTALL.EXE](doc/tp55.inst-1.png)
 
@@ -252,7 +252,7 @@ we copied all the content to one drive. Simply type "S" to skip all errors.
 After the installation is finished, we must run the install again, to copy the missing files
 from before, with the same command line:
 
-    $ EMU2_DEFAULT_DRIVE=A EMU2_DRIVE_A=all emu2 all/INSTALL.EXE
+    $ EMU2_DEFAULT_DRIVE=A EMU2_DRIVE_A=all trun all/INSTALL.EXE
 
 ![Image of TP55 INSTALL.EXE at the end](doc/tp55.inst-2.png)
 
@@ -261,7 +261,7 @@ without errors.
 
 You can now compile from the command line, as:
 
-    $ emu2 tp/tpc.exe -- 'PATH=C:\TP'
+    $ trun tp/tpc.exe -- 'PATH=C:\TP'
     Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International
     Syntax: TPC [options] filename [options]
     /B	Build all units		/$A-	No word alignment
@@ -280,17 +280,17 @@ You can now compile from the command line, as:
     /Uxxx	Unit directories
     /V	EXE debug information
 
-    $ emu2 tp/tpc.exe tp\\qsort.pas -- 'PATH=C:\TP'
+    $ trun tp/tpc.exe tp\\qsort.pas -- 'PATH=C:\TP'
     Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International
     TP\QSORT.PAS(66)
     66 lines, 4384 bytes code, 2668 bytes data.
 
-    $ emu2 tp/qsort.exe
+    $ trun tp/qsort.exe
     ....
 
 And for the IDE, you can use:
 
-    emu2 tp/turbo.exe  -- 'PATH=C:\TP'
+    trun tp/turbo.exe  -- 'PATH=C:\TP'
 
 ![Image of TP55 environment](doc/tp55.turbo.png)
 

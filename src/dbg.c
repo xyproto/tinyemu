@@ -12,7 +12,7 @@ char *prog_name;
 
 void print_version(void)
 {
-    printf("EMU2 - Simple x86 + DOS Emulator, version " EMU2_VERSION
+    printf("trun " TRUN_VERSION " - DOS emulator based on emu2"
 #ifdef __DATE__
            "  (Compiled " __DATE__ ")"
 #endif

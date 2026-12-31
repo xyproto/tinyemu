@@ -1,0 +1,92 @@
+--- a/i386.c
++++ b/i386.c
+@@ -127,7 +127,7 @@
+ #endif
+ };
+ 
+-#define dolog(...) fprintf(stderr, __VA_ARGS__)
++#define dolog(...)
+ #define likely(x) __builtin_expect(!!(x), 1)
+ #define unlikely(x) __builtin_expect(!!(x), 0)
+ #define wordmask ((uword) ((sword) -1))
+@@ -692,7 +692,7 @@
+ static bool IRAM_ATTR translate(CPUI386 *cpu, OptAddr *res, int rwm, int seg, uword addr, int size, int cpl)
+ {
+ 	assert(seg != -1);
+-	uword laddr = cpu->seg[seg].base + addr;
++	uword laddr = (cpu->seg[seg].base + addr) & 0xfffff;
+ 
+ 	TRYL(segcheck(cpu, rwm, seg, addr, size));
+ 
+@@ -702,7 +702,7 @@
+ static bool IRAM_ATTR translate8r(CPUI386 *cpu, OptAddr *res, int seg, uword addr)
+ {
+ 	assert(seg != -1);
+-	uword laddr = cpu->seg[seg].base + addr;
++	uword laddr = (cpu->seg[seg].base + addr) & 0xfffff;
+ 
+ 	TRYL(segcheck(cpu, 1, seg, addr, 1));
+ 
+@@ -890,7 +890,7 @@
+ 
+ static bool IRAM_ATTR peek8(CPUI386 *cpu, u8 *val)
+ {
+-	uword laddr = cpu->seg[SEG_CS].base + cpu->next_ip;
++	uword laddr = (cpu->seg[SEG_CS].base + cpu->next_ip) & 0xfffff;
+ 	if (likely((laddr ^ cpu->ifetch.laddr) < 4096)) {
+ 		*val = pload8(cpu, cpu->ifetch.xaddr ^ laddr);
+ 		return true;
+@@ -939,7 +939,7 @@
+ 
+ static bool IRAM_ATTR fetch8pf(CPUI386 *cpu, u8 *val)
+ {
+-	uword laddr = cpu->seg[SEG_CS].base + cpu->next_ip;
++	uword laddr = (cpu->seg[SEG_CS].base + cpu->next_ip) & 0xfffff;
+ 	if (likely((laddr ^ cpu->ifetch.laddr) < 4096 - 16)) {
+ 		uword paddr = cpu->ifetch.xaddr ^ laddr;
+ 		*val = pload8(cpu, paddr);
+@@ -961,7 +961,7 @@
+ 		cpu->next_ip += 2;
+ 		return true;
+ 	}
+-	uword laddr = cpu->seg[SEG_CS].base + cpu->next_ip;
++	uword laddr = (cpu->seg[SEG_CS].base + cpu->next_ip) & 0xfffff;
+ 	if (likely((laddr ^ cpu->ifetch.laddr) < 4095)) {
+ 		*val = pload16(cpu, cpu->ifetch.xaddr ^ laddr);
+ 	} else {
+@@ -981,7 +981,7 @@
+ 		cpu->next_ip += 4;
+ 		return true;
+ 	}
+-	uword laddr = cpu->seg[SEG_CS].base + cpu->next_ip;
++	uword laddr = (cpu->seg[SEG_CS].base + cpu->next_ip) & 0xfffff;
+ 	if (likely((laddr ^ cpu->ifetch.laddr) < 4093)) {
+ 		*val = pload32(cpu, cpu->ifetch.xaddr ^ laddr);
+ 	} else {
+@@ -1763,7 +1763,7 @@
+ 	if (likely(cpu->ifetch.paddr)) {
+ 		u8 op = pload8(cpu, cpu->ifetch.paddr);
+ 		// catches ~60%
+-		if ((op & ~1) == 0x74) {
++		if (!single && (op & ~1) == 0x74) {
+ 			if ((cpu->cc.dst == 0) ^ (op & 1)) {
+ 				sword d = sext8(pload8(cpu, cpu->ifetch.paddr + 1));
+ 				cpu->next_ip += d + 2;
+@@ -2339,7 +2339,7 @@
+ 		set_sp(sp + 6, sp_mask); \
+ 		cpu->next_ip = newip; \
+ 	} \
+-	if (cpu->intr && (cpu->flags & IF)) return true;
++	if ((cpu->intr && (cpu->flags & IF)) || (cpu->flags & TF)) return true;
+ 
+ #define RETFARw(i, li, _) \
+ 	if ((cpu->cr0 & 1) && !(cpu->flags & VM)) { \
+@@ -2527,7 +2527,7 @@
+ 	cpu->flags &= EFLAGS_MASK; \
+ 	cpu->flags |= 0x2; \
+ 	cpu->cc.mask = 0; \
+-	if (cpu->intr && (cpu->flags & IF)) return true;
++	if ((cpu->intr && (cpu->flags & IF)) || (cpu->flags & TF)) return true;
+ 
+ #define PUSHSeg(seg) \
+ 	if (opsz16) { \

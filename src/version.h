@@ -1,3 +1,3 @@
 #pragma once
 
-#define EMU2_VERSION "2021.01"
+#define TRUN_VERSION "0.0.1"

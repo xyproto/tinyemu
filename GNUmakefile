@@ -3,12 +3,13 @@ CFLAGS?=-O3
 LDLIBS?=-lm
 INSTALL?=install
 PREFIX?=/usr
+CPU?=tiny386
+TINY386?=tiny386
 
 include platform.mk
 
 OBJS=\
  codepage.o\
- cpu.o\
  dbg.o\
  dis.o\
  dosnames.o\
@@ -20,10 +21,18 @@ OBJS=\
  utils.o\
  video.o\
 
-.PHONY: all
-all: emu2
+ifeq ($(CPU),tiny386)
+ OBJS+=cpu-tiny386.o fpu.o
+else
+ OBJS+=cpu.o
+endif
 
-emu2: $(OBJS:%=obj/%)
+TINY386_CFLAGS=-Isrc -Iobj -I$(TINY386) -DI386_ENABLE_FPU -fno-strict-aliasing -fwrapv -w
+
+.PHONY: all
+all: trun
+
+trun: $(OBJS:%=obj/%)
 	$(CC) -o $@ $^ $(LDFLAGS) $(LDLIBS)
 
 obj/%.o: src/%.c | obj
@@ -31,23 +40,36 @@ obj/%.o: src/%.c | obj
 obj:
 	mkdir -p obj
 
+obj/cpu-tiny386.o: src/cpu-tiny386.c obj/i386.inc
+	$(CC) $(CFLAGS) $(TINY386_CFLAGS) -c -o $@ $<
+
+obj/fpu.o: $(TINY386)/fpu.c | obj
+	$(CC) $(CFLAGS) $(TINY386_CFLAGS) -c -o $@ $<
+
+obj/i386.inc: $(TINY386)/i386.c dos-real-mode.patch | obj
+	patch -s -F0 -o $@ $< dos-real-mode.patch || { rm -f $@ $@.rej; false; }
+
+tiny386/%.c:
+	git submodule update --init tiny386
+
 .PHONY: clean distclean
 clean distclean:
-	rm -f .test.c .test.out $(OBJS:%=obj/%) emu2
+	rm -f .test.c .test.out obj/*.o obj/i386.inc trun
 	test -d obj && rmdir obj || true
 
 .PHONY: install
-install: emu2
+install: trun
 	$(INSTALL) -d $(DESTDIR)${PREFIX}/bin
-	$(INSTALL) -s emu2 $(DESTDIR)${PREFIX}/bin
+	$(INSTALL) -s trun $(DESTDIR)${PREFIX}/bin
 
 .PHONY: uninstall
 uninstall:
-	rm -f $(DESTDIR)${PREFIX}/bin/emu2
+	rm -f $(DESTDIR)${PREFIX}/bin/trun
 
 # Generated with gcc -MM src/*.c
 obj/codepage.o: src/codepage.c src/codepage.h src/dbg.h src/os.h src/env.h
 obj/cpu.o: src/cpu.c src/cpu.h src/dbg.h src/os.h src/dis.h src/emu.h
+obj/cpu-tiny386.o: src/dbg.h src/dis.h src/emu.h src/env.h src/os.h src/utils.h
 obj/dbg.o: src/dbg.c src/dbg.h src/os.h src/env.h src/version.h
 obj/dis.o: src/dis.c src/dis.h src/emu.h
 obj/dos.o: src/dos.c src/dos.h src/codepage.h src/dbg.h src/os.h \
