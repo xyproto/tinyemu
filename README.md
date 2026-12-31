@@ -1,34 +1,23 @@
-EMU2: A simple text-mode x86 + DOS emulator
--------------------------------------------
+# TinyEMU
 
-This is a simple DOS emulator for the Linux text console, supporting basic DOS
-system calls and console I/O.
+This is a fork of [emu2](https://github.com/dmsc/emu2) (a simple text-mode x86 + DOS emulator) that uses [tiny386](https://github.com/hchunhui/tiny386) and is intended for use in the [Tiny Hat](https://github.com/xyproto/tinyhat) Linux distro.
 
-Installation
-------------
+It is a simple DOS emulator for the Linux text console that supports basic DOS system calls and console I/O.
 
-    make
-    sudo make install
+### Usage
 
-The above installs `trun` into `$(DESTDIR)${PREFIX}/bin/trun`, this is
-`/usr/bin/trun` by default.
+To run a DOS `.exe` or `.com` file, simply load it with:
 
-Using the emulator
-------------------
+    tinyemu myprog.exe
 
-To run a DOS `.exe` or `.com` file, simply load it with
-
-    trun myprog.exe
-
-The emulator accepts some options in the command line and more options as
-environment variables, this allows child process (programs run by your DOS
-program) to inherit the configuration.
+The emulator accepts some options in the command line and more options as environment variables, this allows child process (programs run by your DOS program) to inherit the configuration.
 
 The full usage is:
 
-    trun [options] <prog.exe> [args...] [-- environment vars]
+    tinyemu [options] <prog.exe> [args...] [-- environment vars]
 
 Options (should be placed *before* the DOS program name):
+
 - `-h`        Shows a brief help.
 
 - `-b addr`   Load header-less binary at given address (to load ROMs or test data).
@@ -36,6 +25,7 @@ Options (should be placed *before* the DOS program name):
 - `-r <seg>:<ip>`  Specify a run address to start execution (only for binary loaded data).
 
 The available environment variables are:
+
 - `EMU2_DEBUG_NAME`    Base name of a file to write the debug log, defaults to
                        the exe name if not given.
 
@@ -99,8 +89,7 @@ The available environment variables are:
                        8086/80286 processors take a varying number of cycles
                        per instruction.
 
-Simple Example
---------------
+### Simple Example
 
 For a simple example, we can run the Turbo Pascal 3, available from the antique
 software collection as a file `tp302.zip`.
@@ -120,18 +109,15 @@ First, make a new directory and unzip the file:
 
 The last is necessary as you will want to to modify the program files afterwards.
 
-The main file is named "TURBO.COM", there is also a "README.COM" to read further
-info, try that:
+The main file is named `TURBO.COM`, there is also a `README.COM` to read further info, try that:
 
-    $ trun README.COM
+    $ tinyemu README.COM
 
 ![Image of README.COM](doc/readme.com.png)
 
-You can press exit to return to the command line. Now, you can configure the compiler,
-as the README said, just load `TINST.COM`, press "S" (screen type), "0" (default), "N"
-(screen does not blink) and "Q" to quit.
+You can press exit to return to the command line. Now, you can configure the compiler, as the README said, just load `TINST.COM`, press `S` (screen type), `0` (default), `N` (screen does not blink) and `Q` to quit.
 
-    $ trun TINST.COM
+    $ tinyemu TINST.COM
 
                        TURBO Pascal installation menu.
                  Choose installation item from the following:
@@ -213,13 +199,11 @@ Try loading a program, use "e" to edit, type "window.pas", and you are in the ed
 
 
 
-To exit the editor, type "CONTROL+K" and "D", in the prompt you can now type "R" to
-compile and run the program.
+To exit the editor, press `ctrl-k` and type `d`. In the prompt you can now type `r` to compile and run the program.
 
 ![Image of WINDOW.PAS running](doc/window.pas.png)
 
-Advanced Example
-----------------
+### Advanced Example
 
 For a more advanced example, we can install and run Turbo Pascal 5.5, available from the same
 antique software collection as a file `tp55.zip`.
@@ -252,7 +236,7 @@ we copied all the content to one drive. Simply type "S" to skip all errors.
 After the installation is finished, we must run the install again, to copy the missing files
 from before, with the same command line:
 
-    $ EMU2_DEFAULT_DRIVE=A EMU2_DRIVE_A=all trun all/INSTALL.EXE
+    $ EMU2_DEFAULT_DRIVE=A EMU2_DRIVE_A=all tinyemu all/INSTALL.EXE
 
 ![Image of TP55 INSTALL.EXE at the end](doc/tp55.inst-2.png)
 
@@ -261,7 +245,7 @@ without errors.
 
 You can now compile from the command line, as:
 
-    $ trun tp/tpc.exe -- 'PATH=C:\TP'
+    $ tinyemu tp/tpc.exe -- 'PATH=C:\TP'
     Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International
     Syntax: TPC [options] filename [options]
     /B	Build all units		/$A-	No word alignment
@@ -280,20 +264,19 @@ You can now compile from the command line, as:
     /Uxxx	Unit directories
     /V	EXE debug information
 
-    $ trun tp/tpc.exe tp\\qsort.pas -- 'PATH=C:\TP'
+    $ tinyemu tp/tpc.exe tp\\qsort.pas -- 'PATH=C:\TP'
     Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International
     TP\QSORT.PAS(66)
     66 lines, 4384 bytes code, 2668 bytes data.
 
-    $ trun tp/qsort.exe
+    $ tinyemu tp/qsort.exe
     ....
 
 And for the IDE, you can use:
 
-    trun tp/turbo.exe  -- 'PATH=C:\TP'
+    tinyemu tp/turbo.exe  -- 'PATH=C:\TP'
 
 ![Image of TP55 environment](doc/tp55.turbo.png)
-
 
 ### General info
 
