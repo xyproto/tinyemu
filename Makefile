@@ -30,9 +30,9 @@ endif
 TINY386_CFLAGS=-Isrc -Iobj -I$(TINY386) -DI386_ENABLE_FPU -fno-strict-aliasing -fwrapv -w
 
 .PHONY: all
-all: trun
+all: tinyemu
 
-trun: $(OBJS:%=obj/%)
+tinyemu: $(OBJS:%=obj/%)
 	$(CC) -o $@ $^ $(LDFLAGS) $(LDLIBS)
 
 obj/%.o: src/%.c | obj

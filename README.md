@@ -139,7 +139,7 @@ as the README said, just load `TINST.COM`, press "S" (screen type), "0" (default
     [S]creen type |  [C]ommand installation  |  [M]sg file path  |  [Q]uit
 
 
-                             Enter S, C, M or Q: 
+                             Enter S, C, M or Q:
 
     Choose one of the following displays:
 
@@ -160,58 +160,58 @@ Finally, we are ready to run the program:
     ----------------------------------------
     TURBO Pascal system        Version 3.02A
                                       PC-DOS
-                                            
+
     Copyright (C) 1983,84,85,86 BORLAND Inc.
     ----------------------------------------
-                                            
-    Default display mode                    
-                                            
-                                            
-                                            
-    Include error messages (Y/N)?           
 
-    Logged drive: C                         
-    Active directory: \                     
-                                            
-    Work file:                              
-    Main file:                              
-                                            
-    Edit     Compile  Run   Save            
-                                            
-    Dir      Quit  compiler Options         
-                                            
-    Text:     0 bytes                       
-    Free: 62024 bytes                       
-                                            
-    >                                       
+    Default display mode
+
+
+
+    Include error messages (Y/N)?
+
+    Logged drive: C
+    Active directory: \
+
+    Work file:
+    Main file:
+
+    Edit     Compile  Run   Save
+
+    Dir      Quit  compiler Options
+
+    Text:     0 bytes
+    Free: 62024 bytes
+
+    >
 
 Try loading a program, use "e" to edit, type "window.pas", and you are in the editor:
 
-          Line 1    Col 1   Insert    Indent  C:WINDOW.PAS                          
-    program TestWindow;                                                             
-    {$C-}                                                                           
-    {                                                                               
-                  WINDOW DEMONSTRATION PROGRAM  Version 1.00A                       
-                                                                                    
-           This program demonstrates the use of windows on the IBM PC               
-           and true compatibles.                                                    
-                                                                                    
-           PSEUDO CODE                                                              
-           1.  MakeWindow        - draws window boxes on the screen                 
-           2.  repeat                                                               
-                 UpdateWindow 1  - scrolls the window contents up or                
-                                   down for each window.                            
-                 UpdateWindow 2                                                     
-                 UpdateWindow 3                                                     
-               until a key is pressed                                               
-           3.  Reset to full screen window                                          
-                                                                                    
-           INSTRUCTIONS                                                             
-           1.  Compile this program using the TURBO.COM compiler.                   
-           2.  Type any key to exit the program.                                    
-    }                                                                               
-                                                                                    
-                                                                                    
+          Line 1    Col 1   Insert    Indent  C:WINDOW.PAS
+    program TestWindow;
+    {$C-}
+    {
+                  WINDOW DEMONSTRATION PROGRAM  Version 1.00A
+
+           This program demonstrates the use of windows on the IBM PC
+           and true compatibles.
+
+           PSEUDO CODE
+           1.  MakeWindow        - draws window boxes on the screen
+           2.  repeat
+                 UpdateWindow 1  - scrolls the window contents up or
+                                   down for each window.
+                 UpdateWindow 2
+                 UpdateWindow 3
+               until a key is pressed
+           3.  Reset to full screen window
+
+           INSTRUCTIONS
+           1.  Compile this program using the TURBO.COM compiler.
+           2.  Type any key to exit the program.
+    }
+
+
 
 To exit the editor, type "CONTROL+K" and "D", in the prompt you can now type "R" to
 compile and run the program.
@@ -294,3 +294,8 @@ And for the IDE, you can use:
 
 ![Image of TP55 environment](doc/tp55.turbo.png)
 
+
+### General info
+
+* License: GPL2
+* Version: 0.0.1
