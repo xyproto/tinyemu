@@ -54,17 +54,17 @@ tiny386/%.c:
 
 .PHONY: clean distclean
 clean distclean:
-	rm -f .test.c .test.out obj/*.o obj/i386.inc trun
+	rm -f .test.c .test.out obj/*.o obj/i386.inc tinyemu
 	test -d obj && rmdir obj || true
 
 .PHONY: install
-install: trun
+install: tinyemu
 	$(INSTALL) -d $(DESTDIR)${PREFIX}/bin
-	$(INSTALL) -s trun $(DESTDIR)${PREFIX}/bin
+	$(INSTALL) -s tinyemu $(DESTDIR)${PREFIX}/bin
 
 .PHONY: uninstall
 uninstall:
-	rm -f $(DESTDIR)${PREFIX}/bin/trun
+	rm -f $(DESTDIR)${PREFIX}/bin/tinyemu
 
 # Generated with gcc -MM src/*.c
 obj/codepage.o: src/codepage.c src/codepage.h src/dbg.h src/os.h src/env.h
